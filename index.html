@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notes Generator</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f9;
+        padding: 30px;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    /* Checklist container */
+    .checklist {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;          /* spacing between buttons */
+        margin-bottom: 25px; /* space below checklist */
+    }
+
+    /* Checklist labels */
+    .checklist label {
+        background: white;
+        padding: 8px 15px;
+        border-radius: 20px;
+        cursor: pointer;
+        border: 1px solid #ccc;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* Hide default checkbox spacing */
+    .checklist input {
+        cursor: pointer;
+    }
+
+    /* Bold text when checked */
+    .checklist input:checked + span {
+        font-weight: bold;
+    }
+
+    /* Selected state: Cignal red → orange gradient */
+    .checklist label:has(input:checked) {
+        background: linear-gradient(90deg, #E31B23, #F9A825);
+        color: white;
+        border-color: #E31B23;
+        font-weight: bold;
+    }
+
+    /* Sections below checklist */
+    .section {
+        display: none;
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        margin-top: 10px;   /* space from checklist */
+        margin-bottom: 15px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    /* Textarea styling */
+    textarea {
+        width: 100%;
+        height: 120px;
+        margin-top: 10px;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        resize: vertical;
+        box-sizing: border-box; /* prevent overflow */
+    }
+
+    /* Clear button styling */
+    .btn-clear {
+        margin-top: 10px;
+        padding: 6px 12px;
+        background-color: #ff4d4d;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .btn-clear:hover {
+        background-color: #cc0000;
+    }
+</style>
+
+<script>
+    checkboxes.forEach(checkbox => {
+    checkbox.addEventListener("change", function() {
+        const section = document.getElementById(this.value);
+        const label = this.parentElement;
+
+        if (this.checked) {
+            section.style.display = "block";
+            label.style.background = "#007bff";
+            label.style.color = "white";
+            label.style.fontWeight = "bold";
+        } else {
+            section.style.display = "none";
+            label.style.background = "white";
+            label.style.color = "black";
+            label.style.fontWeight = "normal";
+        }
+    });
+});
+</script>
+
+</head>
+<body>
+
+<h1>Checklist for Multiple Concerns</h1>
+
+<div class="checklist">
+    <label>
+        <input type="checkbox" value="technical">
+        <span>Technical</span>
+    </label>
+
+    <label>
+        <input type="checkbox" value="account">
+        <span>Account Status</span>
+    </label>
+
+    <label>
+        <input type="checkbox" value="billing">
+        <span>Billing</span>
+    </label>
+
+    <label>
+        <input type="checkbox" value="pldt">
+        <span>PLDT</span>
+    </label>
+
+    <label>
+        <input type="checkbox" value="service">
+        <span>Service Call</span>
+    </label>
+
+    <label>
+        <input type="checkbox" value="promo">
+        <span>Promo</span>
+    </label>
+
+    <label>
+        <input type="checkbox" value="loading">
+        <span>Loading</span>
+    </label>
+
+    <label>
+        <input type="checkbox" value="others">
+        <span>Others</span>
+    </label>
+</div>
+
+<!-- Sections -->
+
+<div id="technical" class="section">
+    <h3>Technical</h3>
+    <textarea placeholder="Enter technical notes..."></textarea>
+    <button class="btn-clear" onclick="clearText('technical')">Clear</button>
+</div>
+
+<div id="account" class="section">
+    <h3>Account Status</h3>
+    <textarea placeholder="Enter account status notes..."></textarea>
+    <button class="btn-clear" onclick="clearText('account')">Clear</button>
+</div>
+
+<div id="billing" class="section">
+    <h3>Billing</h3>
+    <textarea placeholder="Enter billing notes..."></textarea>
+    <button class="btn-clear" onclick="clearText('billing')">Clear</button>
+</div>
+
+<div id="pldt" class="section">
+    <h3>PLDT</h3>
+    <textarea placeholder="Enter PLDT notes..."></textarea>
+    <button class="btn-clear" onclick="clearText('pldt')">Clear</button>
+</div>
+
+<div id="service" class="section">
+    <h3>Service Call</h3>
+    <textarea placeholder="Enter service call notes..."></textarea>
+    <button class="btn-clear" onclick="clearText('service')">Clear</button>
+</div>
+
+<div id="promo" class="section">
+    <h3>Promo</h3>
+    <textarea placeholder="Enter promo notes..."></textarea>
+    <button class="btn-clear" onclick="clearText('promo')">Clear</button>
+</div>
+
+<div id="loading" class="section">
+    <h3>Loading</h3>
+    <textarea placeholder="Enter loading notes..."></textarea>
+    <button class="btn-clear" onclick="clearText('loading')">Clear</button>
+</div>
+
+<div id="others" class="section">
+    <h3>Others</h3>
+    <textarea placeholder="Enter other notes..."></textarea>
+    <button class="btn-clear" onclick="clearText('others')">Clear</button>
+</div>
+
+<script>
+    const checkboxes = document.querySelectorAll(".checklist input");
+
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener("change", function() {
+            const section = document.getElementById(this.value);
+
+            if (this.checked) {
+                section.style.display = "block";
+            } else {
+                section.style.display = "none";
+            }
+        });
+    });
+
+    function clearText(sectionId) {
+        const section = document.getElementById(sectionId);
+        const textarea = section.querySelector("textarea");
+        textarea.value = "";
+    }
+</script>
+
+</body>
+</html>
